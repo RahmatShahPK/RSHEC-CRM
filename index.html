@@ -2,12 +2,55 @@
 <title>RSHEC • Admissions CRM</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#12263f;font:14px system-ui}header{background:#12263f;color:white}header div,main{max-width:1220px;margin:auto;padding:20px 4%}header div,.row,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header strong{font-size:21px;letter-spacing:1px}header i{background:#db0303;padding:7px;border-radius:8px;font-weight:900}small,p{color:#596b80}header span{margin-left:auto;color:#ffdb98}h1{letter-spacing:-1px;margin:14px 0 4px}p{margin:5px 0 15px}button,input,select,textarea{font:inherit;color:inherit;border:1px solid #d6dfe9;border-radius:8px;background:white;padding:10px 13px;max-width:100%}button{cursor:pointer;font-weight:600}button:hover{border-color:#bd830f;color:#905d00}.primary{background:#c90816;color:white;border:none}.primary:hover{background:#aa0310;color:white}.push{margin-left:auto}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}.panel,article,dialog{background:white;border-radius:15px;border:1px solid #dde5ee;padding:20px}article b{display:block;font-size:30px;margin:5px 0}article:first-child{background:#12263f;color:white}article:first-child small{color:#ccd9ec}article:nth-child(2) b,.late{color:#bd1423}.track{display:flex;gap:3px;height:11px;border-radius:6px;overflow:hidden;margin:16px 0}nav button{padding:6px;border:0;font-size:13px}nav button:before{content:'';display:inline-block;width:9px;height:9px;background:var(--c);border-radius:100%;margin-right:6px}.active{background:#e9eff8}h3{margin:0}section{margin:18px 0}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:left}td,th{padding:14px 10px;border-bottom:1px solid #e8edf3}th{font-size:11px;letter-spacing:.8px;color:#586980;text-transform:uppercase}td button{border:none;padding:0;color:#164f91}td small{display:block;margin-top:4px}.pill{border-radius:15px;font-size:12px;padding:5px 10px;font-weight:600}dialog{width:560px;color:inherit}dialog::backdrop{background:#10254199}form .grid{grid-template-columns:1fr 1fr}label{display:block;font-weight:600;min-width:0}label input:not([type=checkbox]),textarea,label select{display:block;width:100%;margin-top:5px;font-weight:400}fieldset{border:1px solid #dde5ee;border-radius:9px;margin:14px 0}footer{font-size:12px;padding:10px 0;color:#576b81}progress{width:65px;accent-color:#117c76} @media(max-width:760px){.grid{grid-template-columns:1fr 1fr;gap:8px}article,.panel{padding:12px}header span{margin:0;font-size:12px}.row{gap:7px}button,input,select{padding:9px}h1{font-size:25px}form .grid{grid-template-columns:1fr}}
+
+body{background:#f2f5fa;font-family:Inter,"Segoe UI",system-ui,sans-serif}
+header{background:white;color:#12263f;border-bottom:1px solid #dae3ec}
+header div,main{max-width:1350px}
+header div{padding-block:10px}
+header img{width:106px;height:80px;object-fit:contain}
+header strong{font-size:17px;letter-spacing:-.3px;border-left:1px solid #dce3ec;padding:8px 18px}
+header span{color:#78591c;background:#fff6df;padding:7px 12px;border-radius:20px;font-weight:600;font-size:12px}
+article,.panel{box-shadow:0 3px 8px #12263f05;border-color:#e1e7ee}
+article{font-weight:600;position:relative}article small{font-weight:400}
+article svg{float:right;width:38px;height:38px;padding:9px;background:#eaf0fa;border-radius:12px;color:#315788}
+article:first-child{background:linear-gradient(125deg,#12263f,#20456a)}
+article:first-child svg{background:#ffffff20;color:white}
+article:nth-child(2) svg{color:#bc2323;background:#fff0ee}
+article:nth-child(3) svg{color:#976400;background:#fff5de}
+article:last-child svg{background:#e5f7f4;color:#11766d}
+.charts{display:grid;grid-template-columns:1.12fr 1fr;gap:16px}
+.charts .panel{min-width:0;padding:22px 24px}
+.charts p{font-size:13px;margin-bottom:20px}
+.ringbox{display:flex;align-items:center;justify-content:space-around;gap:18px}
+.ring{width:44%;max-width:197px;position:relative}
+.ring svg{display:block;width:100%}
+.center{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none}
+.center b{font-size:32px}
+nav{display:grid;gap:1px;flex:1;max-width:250px}
+nav button{display:flex;align-items:center;gap:5px;font-weight:500;padding:5px 10px}
+nav b{margin-left:auto}
+nav button:before{background:var(--c);margin-right:4px}
+.bar{width:100%;display:grid;grid-template-columns:80px 1fr 22px;align-items:center;text-align:left;gap:10px;font-size:13px;font-weight:500;padding:9px 4px;border:0}
+.bar b{text-align:right}.bar:hover,nav button:hover{background:#f2f6fc;color:#12263f}
+.bar span{height:14px;background:#eef2f7;border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#204977,#427bb7);border-radius:4px}
+.bar.active i{background:#db0303}
+.axis{margin:9px 36px 0 94px;display:flex;justify-content:space-between;font-size:11px;color:#586980;border-top:1px solid #e1e7ee;padding-top:5px}
+.scroll{margin-top:16px}th{background:#f6f8fb}tbody tr:hover{background:#f9fbff}
+td button{color:#164676}td button:hover{text-decoration:underline}
+.primary{background:#db0303}button{transition:background .16s}
+@media(max-width:950px){.charts{grid-template-columns:1fr}.ringbox{justify-content:space-evenly}article svg{width:29px;height:29px;padding:6px}}
+@media(max-width:620px){header div{gap:5px}header img{width:70px;height:52px}header strong{font-size:15px;padding:6px 10px}header span{margin-left:auto;font-size:10px;padding:5px 8px}.charts .panel{padding:16px}.ringbox{gap:5px}.center b{font-size:24px}nav button{padding:6px;font-size:12px}.push{margin-left:0}article{font-size:12px}article svg{float:none;display:block;margin-bottom:6px}.bar{grid-template-columns:72px 1fr 20px}.axis{margin-left:86px}#query{width:100%}#country,#due{font-size:12px}dialog{padding:14px}}
 </style>
-<header><div><i>RS</i><strong>RSHEC</strong> / Admissions CRM <span>● Fictional data · Local demo</span></div></header>
+<header><div><img src="rshec.png" alt="RS Higher Education Consultants"><strong>Admissions CRM</strong><span>● Fictional data</span></div></header>
 <main>
 <div class=row><div><h1>Admissions overview</h1><p id=date></p></div><button class=push id=exportBtn>↓ Export CSV</button><button class=primary id=add>＋ New application</button></div>
 <div class=grid id=stats></div>
-<div class=panel><div class=row><h3>Application pipeline</h3><small class=push>Filter by stage</small></div><div class=track id=chart></div><nav id=stages></nav></div>
+<div class=charts>
+<div class=panel><h3>Application pipeline</h3><p>All records · Select a stage to filter the list</p>
+<div class=ringbox><div class=ring id=chart></div><nav id=stages aria-label="Application stages"></nav></div></div>
+<div class=panel><h3>Applications by destination</h3><p>All records · Select a country to filter the list</p><div id=bars></div></div>
+</div>
 <section class=panel><div class=row><h3>Applications</h3><small id=count></small><input type=search class=push id=query placeholder="Search name, course, school" aria-label=Search><select id=country aria-label=Destination></select><select id=due aria-label=Follow-up><option value="">All follow-ups</option><option>Overdue</option><option>Today</option><option>Next 7 days</option></select><button id=clearBtn>Clear</button></div>
 <div class=scroll><table><thead><tr><th>Applicant</th><th>Programme</th><th>Stage</th><th>Documents</th><th>Follow-up ↑</th><th>Advisor</th></tr></thead><tbody id=rows></tbody></table></div><p id=empty hidden>No matches. Clear filters or add an application.</p></section>
 <footer class=row>Demo only. Use fictional details. Changes stay in this browser. <button class=push id=reset>Reset demo</button></footer></main>
@@ -16,6 +59,7 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const stages=['Enquiry','Preparing','Submitted','Offer','Visa','Enrolled','Closed'];
+const icons=['M3 6h7l2 3h9v11H3Z M3 12h18','M12 3 2 21h20Z M12 9v5 M12 17v.5','M4 5h16v16H4Z M4 10h16 M8 3v4 M16 3v4 M9 15l2 2 4-4','M2 9l10-5 10 5-10 5Z M6 11v6q6 5 12 0v-6 M22 9v8'];
 const colors=['#64748b','#996008','#2260bf','#773bb0','#087f89','#187446','#953449'];
 const docs=['Transcript','Language test','CV','Statement'];
 const fields={name:'Applicant',country:'Destination',school:'Institution',course:'Programme',intake:'Intake',advisor:'Advisor',stage:'Stage',date:'Follow-up'};
@@ -42,11 +86,25 @@ function render(){
  $('country').innerHTML='<option value="">All destinations</option>'+options([...new Set(data.map(r=>r.country))].sort());
  $('country').value=data.some(r=>r.country===dest)?dest:'';
  const metrics=[['Active applications',open.length,'Across all destinations'],['Overdue',open.filter(r=>r.date<today).length,'Follow-ups outstanding'],['Due today',open.filter(r=>r.date===today).length,'Scheduled follow-ups'],['Enrolled',data.length-open.length-data.filter(r=>r.stage==='Closed').length,'Confirmed students']];
- $('stats').innerHTML=metrics.map(([a,b,c])=>'<article>'+a+'<b>'+b+'</b><small>'+c+'</small></article>').join('');
+ $('stats').innerHTML=metrics.map(([a,b,c],i)=>'<article><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="'+icons[i]+'"/></svg>'+a+'<b>'+b+'</b><small>'+c+'</small></article>').join('');
  const totals=stages.map(s=>data.filter(r=>r.stage===s).length);
- $('chart').innerHTML=totals.map((n,i)=>n?'<span style="flex:'+n+';background:'+colors[i]+'"></span>':'').join('');
- $('stages').innerHTML=['',...stages].map((s,i)=>'<button style="--c:'+(colors[i-1]||'#12263f')+'" class="'+(stage===s?'active':'')+'">'+(s||'All')+' · '+(i?totals[i-1]:data.length)+'</button>').join('');
+
+ let offset=0;
+ const slices=totals.map((n,i)=>{
+   if(!n)return '';
+   const share=100*n/data.length;
+   const arc='<circle cx="60" cy="60" r="49" pathLength="100" stroke="'+colors[i]+'" stroke-dasharray="'+share+' 100" stroke-dashoffset="'+(-offset)+'"><title>'+stages[i]+' · '+n+'</title></circle>';
+   offset+=share;return arc;
+ }).join('');
+ $('chart').innerHTML='<svg aria-hidden="true" viewBox="0 0 120 120" fill="none" stroke-width="16"><g transform="rotate(-90 60 60)"><circle cx="60" cy="60" r="49" stroke="#edf2f8"/>'+slices+'</g></svg><div class=center><b>'+data.length+'</b><small>Applications</small></div>';
+ $('stages').innerHTML=['',...stages].map((s,i)=>'<button style="--c:'+(colors[i-1]||'#12263f')+'" aria-pressed="'+(stage===s)+'" class="'+(stage===s?'active':'')+'">'+(s||'All stages')+'<b>'+(i?totals[i-1]:data.length)+'</b></button>').join('');
  [...$('stages').children].forEach((b,i)=>b.onclick=()=>{stage=stages[i-1]||'';render()});
+ const countries=new Map();
+ data.forEach(r=>countries.set(r.country,(countries.get(r.country)||0)+1));
+ const sorted=[...countries].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+ const max=Math.max(4,Math.ceil((sorted[0]?.[1]||0)/4)*4);
+ $('bars').innerHTML=sorted.length?sorted.map(([name,n])=>'<button class="bar '+(name===dest?'active':'')+'" aria-pressed="'+(name===dest)+'"><div style="overflow-wrap:anywhere">'+esc(name)+'</div><span><i style="width:'+100*n/max+'%"></i></span><b>'+n+'</b></button>').join('')+'<div class=axis>'+[0,1,2,3,4].map(n=>'<span>'+n*max/4+'</span>').join('')+'</div>':'No destinations yet';
+ [...$('bars').querySelectorAll('button')].forEach((b,i)=>b.onclick=()=>{$('country').value=dest===sorted[i][0]?'':sorted[i][0];render()});
  const q=$('query').value.trim().toLowerCase(),due=$('due').selectedIndex;
  visible=data.filter(r=>(!stage||stage===r.stage)&&(!$('country').value||r.country===$('country').value)&&[r.name,r.course,r.school,r.advisor].join(' ').toLowerCase().includes(q)&&(!due||active(r)&&[true,r.date<today,r.date===today,r.date>=today&&r.date<day(7)][due])).sort((a,b)=>Number(active(b))-Number(active(a))||a.date.localeCompare(b.date));
  $('count').textContent=visible.length+' of '+data.length;

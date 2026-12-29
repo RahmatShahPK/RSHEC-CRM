@@ -9,6 +9,13 @@ with sync_playwright() as api:
     p.on('pageerror',lambda e:print(e))
     p.goto(Path(__file__).with_name('index.html').resolve().as_uri())
     assert p.locator('tbody tr').count()==18
+    assert p.locator("#chart g circle").count()==8
+    p.click("#bars button")
+    assert p.locator("tbody tr").count()==4
+    p.click("#clearBtn")
+    p.click("#stages button:nth-child(2)")
+    assert p.locator("tbody tr").count()==3
+    p.click("#clearBtn")
     def add():
         p.click('#add')
         for k in ['name','country','course','school','advisor','intake']:

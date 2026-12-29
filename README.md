@@ -1,5 +1,11 @@
 # RSHEC Admissions CRM
 
+![RSHEC](rshec.png)
+
+[Open the interactive dashboard](https://rahmatshahpk.github.io/RSHEC-CRM/)
+
+Select a stage in the doughnut legend or a destination bar to filter applications. Charts show all records and refresh after edits. The table and CSV reflect the combined filters.
+
 A browser-based portfolio project for managing international admissions from enquiry to enrolment. The demo starts with 18 fictional applications across five destinations.
 
 ## Try a case
