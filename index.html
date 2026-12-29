@@ -1,0 +1,95 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>RSHEC • Admissions CRM</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#12263f;font:14px system-ui}header{background:#12263f;color:white}header div,main{max-width:1220px;margin:auto;padding:20px 4%}header div,.row,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header strong{font-size:21px;letter-spacing:1px}header i{background:#db0303;padding:7px;border-radius:8px;font-weight:900}small,p{color:#596b80}header span{margin-left:auto;color:#ffdb98}h1{letter-spacing:-1px;margin:14px 0 4px}p{margin:5px 0 15px}button,input,select,textarea{font:inherit;color:inherit;border:1px solid #d6dfe9;border-radius:8px;background:white;padding:10px 13px;max-width:100%}button{cursor:pointer;font-weight:600}button:hover{border-color:#bd830f;color:#905d00}.primary{background:#c90816;color:white;border:none}.primary:hover{background:#aa0310;color:white}.push{margin-left:auto}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}.panel,article,dialog{background:white;border-radius:15px;border:1px solid #dde5ee;padding:20px}article b{display:block;font-size:30px;margin:5px 0}article:first-child{background:#12263f;color:white}article:first-child small{color:#ccd9ec}article:nth-child(2) b,.late{color:#bd1423}.track{display:flex;gap:3px;height:11px;border-radius:6px;overflow:hidden;margin:16px 0}nav button{padding:6px;border:0;font-size:13px}nav button:before{content:'';display:inline-block;width:9px;height:9px;background:var(--c);border-radius:100%;margin-right:6px}.active{background:#e9eff8}h3{margin:0}section{margin:18px 0}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:left}td,th{padding:14px 10px;border-bottom:1px solid #e8edf3}th{font-size:11px;letter-spacing:.8px;color:#586980;text-transform:uppercase}td button{border:none;padding:0;color:#164f91}td small{display:block;margin-top:4px}.pill{border-radius:15px;font-size:12px;padding:5px 10px;font-weight:600}dialog{width:560px;color:inherit}dialog::backdrop{background:#10254199}form .grid{grid-template-columns:1fr 1fr}label{display:block;font-weight:600;min-width:0}label input:not([type=checkbox]),textarea,label select{display:block;width:100%;margin-top:5px;font-weight:400}fieldset{border:1px solid #dde5ee;border-radius:9px;margin:14px 0}footer{font-size:12px;padding:10px 0;color:#576b81}progress{width:65px;accent-color:#117c76} @media(max-width:760px){.grid{grid-template-columns:1fr 1fr;gap:8px}article,.panel{padding:12px}header span{margin:0;font-size:12px}.row{gap:7px}button,input,select{padding:9px}h1{font-size:25px}form .grid{grid-template-columns:1fr}}
+</style>
+<header><div><i>RS</i><strong>RSHEC</strong> / Admissions CRM <span>● Fictional data · Local demo</span></div></header>
+<main>
+<div class=row><div><h1>Admissions overview</h1><p id=date></p></div><button class=push id=exportBtn>↓ Export CSV</button><button class=primary id=add>＋ New application</button></div>
+<div class=grid id=stats></div>
+<div class=panel><div class=row><h3>Application pipeline</h3><small class=push>Filter by stage</small></div><div class=track id=chart></div><nav id=stages></nav></div>
+<section class=panel><div class=row><h3>Applications</h3><small id=count></small><input type=search class=push id=query placeholder="Search name, course, school" aria-label=Search><select id=country aria-label=Destination></select><select id=due aria-label=Follow-up><option value="">All follow-ups</option><option>Overdue</option><option>Today</option><option>Next 7 days</option></select><button id=clearBtn>Clear</button></div>
+<div class=scroll><table><thead><tr><th>Applicant</th><th>Programme</th><th>Stage</th><th>Documents</th><th>Follow-up ↑</th><th>Advisor</th></tr></thead><tbody id=rows></tbody></table></div><p id=empty hidden>No matches. Clear filters or add an application.</p></section>
+<footer class=row>Demo only. Use fictional details. Changes stay in this browser. <button class=push id=reset>Reset demo</button></footer></main>
+<dialog id=editor><form id=form><div class=row><h3 id=heading></h3><button class=push type=button id=closeBtn aria-label=Close>×</button></div><p>Use fictional details only.</p><div class=grid id=fields></div><fieldset class=row id=docs><legend>Documents received</legend></fieldset><label>Notes and next steps<textarea name=notes maxlength=500 rows=3></textarea></label><p id=historyLog></p><div class=row><button id=removeBtn type=button>Delete</button><button class="push primary">Save application</button></div></form></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const stages=['Enquiry','Preparing','Submitted','Offer','Visa','Enrolled','Closed'];
+const colors=['#64748b','#996008','#2260bf','#773bb0','#087f89','#187446','#953449'];
+const docs=['Transcript','Language test','CV','Statement'];
+const fields={name:'Applicant',country:'Destination',school:'Institution',course:'Programme',intake:'Intake',advisor:'Advisor',stage:'Stage',date:'Follow-up'};
+const key='rshec-demo-v1';
+function day(n=0){
+ const d=new Date();d.setDate(d.getDate()+n);
+ return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+}
+function seed(){
+ const schools=['Aster Institute','Elmbridge College','Cobalt Academy','Juniper School','Linden Institute'];
+ return 'Mira Leo Ada Omar Zoe Ivo Thea Sami Nora Ari Lia Hugo Noor Finn Anya Ravi Iris Kai'.split(' ').map((v,i)=>({
+ id:i+1,name:v+' Example',country:['Germany','Italy','France','Lithuania','Türkiye'][i%5],school:schools[i%5],
+ course:['MSc Computing','BA Business','MSc Finance','BSc Design'][i%4],intake:i%3?'Autumn 2027':'Spring 2027',
+ advisor:['Team A','Team B','Team C'][i%3],stage:stages[i%7],date:day(i-3),
+ docs:docs.slice(0,i%7<2?i%4:4),notes:['Arrange initial call','Review missing files','Check portal','Review offer','Schedule appointment','Complete','Archived'][i%7],log:[]}));
+}
+let data=JSON.parse(localStorage.getItem(key)||'null')||seed(),stage='',editing=null,visible=[];
+const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const active=r=>!['Enrolled','Closed'].includes(r.stage);
+const options=a=>a.map(v=>'<option>'+esc(v)+'</option>').join('');
+function render(){
+ const today=day(),open=data.filter(active),dest=$('country').value;
+ $('date').textContent=new Date().toLocaleDateString('en-GB',{dateStyle:'full'});
+ $('country').innerHTML='<option value="">All destinations</option>'+options([...new Set(data.map(r=>r.country))].sort());
+ $('country').value=data.some(r=>r.country===dest)?dest:'';
+ const metrics=[['Active applications',open.length,'Across all destinations'],['Overdue',open.filter(r=>r.date<today).length,'Follow-ups outstanding'],['Due today',open.filter(r=>r.date===today).length,'Scheduled follow-ups'],['Enrolled',data.length-open.length-data.filter(r=>r.stage==='Closed').length,'Confirmed students']];
+ $('stats').innerHTML=metrics.map(([a,b,c])=>'<article>'+a+'<b>'+b+'</b><small>'+c+'</small></article>').join('');
+ const totals=stages.map(s=>data.filter(r=>r.stage===s).length);
+ $('chart').innerHTML=totals.map((n,i)=>n?'<span style="flex:'+n+';background:'+colors[i]+'"></span>':'').join('');
+ $('stages').innerHTML=['',...stages].map((s,i)=>'<button style="--c:'+(colors[i-1]||'#12263f')+'" class="'+(stage===s?'active':'')+'">'+(s||'All')+' · '+(i?totals[i-1]:data.length)+'</button>').join('');
+ [...$('stages').children].forEach((b,i)=>b.onclick=()=>{stage=stages[i-1]||'';render()});
+ const q=$('query').value.trim().toLowerCase(),due=$('due').selectedIndex;
+ visible=data.filter(r=>(!stage||stage===r.stage)&&(!$('country').value||r.country===$('country').value)&&[r.name,r.course,r.school,r.advisor].join(' ').toLowerCase().includes(q)&&(!due||active(r)&&[true,r.date<today,r.date===today,r.date>=today&&r.date<day(7)][due])).sort((a,b)=>Number(active(b))-Number(active(a))||a.date.localeCompare(b.date));
+ $('count').textContent=visible.length+' of '+data.length;
+ $('empty').hidden=!!visible.length;
+ $('rows').innerHTML=visible.map(r=>{
+ const c=colors[stages.indexOf(r.stage)];
+ return '<tr><td><button data-id="'+r.id+'">'+esc(r.name)+'</button><small>'+esc(r.country)+' · '+esc(r.intake)+'</small></td><td>'+esc(r.course)+'<small>'+esc(r.school)+'</small></td><td><span class=pill style="color:'+c+';background:'+c+'14">'+r.stage+'</span></td><td><progress max=4 value='+r.docs.length+'></progress> '+r.docs.length+'/4</td><td class="'+(active(r)&&r.date<today?'late':'')+'">'+(active(r)?r.date===today?'Today':r.date:'—')+'</td><td>'+esc(r.advisor)+'</td></tr>';
+ }).join('');
+}
+const form=$('form');
+$('fields').innerHTML=Object.entries(fields).map(([k,v])=>'<label>'+v+(k==='stage'?'<select name=stage>'+options(stages)+'</select>':'<input required maxlength=70 name='+k+' type='+(k==='date'?'date':'text')+'>')+'</label>').join('');
+$('docs').innerHTML+=docs.map(d=>'<label><input type=checkbox name=doc value="'+d+'">'+d+'</label>').join('');
+function edit(r){
+ editing=r?.id;form.reset();
+ $('heading').textContent=r?'Edit application':'New application';
+ $('removeBtn').hidden=!r;
+ for(const k of [...Object.keys(fields),'notes'])form.elements.namedItem(k).value=r?.[k]??(k==='date'?day():k==='stage'?stages[0]:'');
+ for(const box of form.querySelectorAll('[name=doc]'))box.checked=!!r?.docs.includes(box.value);
+ $('historyLog').textContent=r?.log.join(' · ')||'';
+ $('editor').showModal();
+}
+function clearFilters(){stage='';for(const k of ['query','country','due'])$(k).value='';render()}
+function save(next){localStorage.setItem(key,JSON.stringify(next));data=next;$('editor').close();clearFilters()}
+form.onsubmit=e=>{
+ e.preventDefault();const f=new FormData(form),old=data.find(r=>r.id===editing);
+ const r=Object.fromEntries([...Object.keys(fields),'notes'].map(k=>[k,f.get(k).trim()]));
+ if(Object.keys(fields).some(k=>!r[k]))return alert('Complete all required fields.');
+ const signature=x=>JSON.stringify(['name','course','school','country','intake'].map(k=>x[k].toLowerCase().replace(/\s+/g,' ')));
+ if(data.some(x=>x.id!==editing&&signature(x)===signature(r)))return alert('This application already exists.');
+ r.id=editing||Date.now();r.docs=f.getAll('doc');r.log=[...(old?.log||[])];
+ if(old?.stage!==r.stage)r.log.push(day()+' '+r.stage);
+ save([...data.filter(x=>x.id!==editing),r]);
+};
+$('rows').onclick=e=>{if(e.target.dataset.id)edit(data.find(r=>r.id===Number(e.target.dataset.id)))};
+$('add').onclick=()=>edit();$('closeBtn').onclick=()=>$('editor').close();
+$('removeBtn').onclick=()=>confirm('Delete this application?')&&save(data.filter(r=>r.id!==editing));
+$('reset').onclick=()=>confirm('Replace all local entries with sample data?')&&save(seed());
+$('clearBtn').onclick=clearFilters;
+for(const k of ['query','country','due'])$(k).oninput=render;
+$('exportBtn').onclick=()=>{
+ const quote=v=>'"'+String(v).replace(/^([\s]*[=+@-])/,"'$1").replaceAll('"','""')+'"';
+ const lines=[[...Object.values(fields),'Documents','Notes'],...visible.map(r=>[...Object.keys(fields).map(k=>r[k]),r.docs.join(', '),r.notes])];
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.map(row=>row.map(quote).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='admissions.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+render();
+</script></html>
